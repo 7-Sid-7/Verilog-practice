@@ -1,0 +1,14 @@
+module tb_D_to_JK;
+reg clk, J, K;
+wire Q;
+D_to_JK uut (.clk(clk), .J(J), .K(K), .Q(Q));
+always #5 clk = ~clk;
+initial begin
+    clk = 0; J = 0; K = 0;
+    #10 J=0; K=0; 
+    #10 J=1; K=0; 
+    #10 J=0; K=1; 
+    #10 J=1; K=1; 
+    #20 $finish;
+end
+endmodule
